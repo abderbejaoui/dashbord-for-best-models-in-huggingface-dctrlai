@@ -2,6 +2,8 @@ import { fetchLeaderboardData } from '@/lib/api';
 import { LeaderboardSection } from '@/sections/LeaderboardSection';
 import { LeaderboardModel, TopModelsByBenchmark, BestModel } from '@/lib/types';
 
+export const dynamic = 'force-dynamic';
+
 function calculateTopModels(models: LeaderboardModel[]): TopModelsByBenchmark {
   const topModels: TopModelsByBenchmark = {
     IFEval: [],
@@ -84,7 +86,7 @@ export default async function Home() {
     
     Object.entries(topModels).forEach(([benchmark, modelsList]) => {
       console.log(`\n━━━ ${benchmark} ━━━`);
-      modelsList.forEach((item, index) => {
+      modelsList.forEach((item: BestModel, index: number) => {
         console.log(`${index + 1}. ${item.model.fullname}`);
         console.log(`   Score: ${item.benchmark.score.toFixed(4)}`);
         console.log(`   Raw Score: ${item.benchmark.rawScore.toFixed(6)}`);
