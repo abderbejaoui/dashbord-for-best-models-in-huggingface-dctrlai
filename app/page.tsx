@@ -69,35 +69,7 @@ export default async function Home() {
 
   try {
     models = await fetchLeaderboardData();
-    
-    console.log('\n========================================');
-    console.log('=== ALL RAW LEADERBOARD DATA ===');
-    console.log('========================================\n');
-    console.log(`Total models: ${models.length}\n`);
-    console.log('Full data dump:');
-    console.log(JSON.stringify(models, null, 2));
-    console.log('\n========================================\n');
-    
     topModels = calculateTopModels(models);
-    
-    console.log('\n========================================');
-    console.log('=== TOP 10 MODELS PER BENCHMARK ===');
-    console.log('========================================\n');
-    
-    Object.entries(topModels).forEach(([benchmark, modelsList]) => {
-      console.log(`\n━━━ ${benchmark} ━━━`);
-      modelsList.forEach((item: BestModel, index: number) => {
-        console.log(`${index + 1}. ${item.model.fullname}`);
-        console.log(`   Score: ${item.benchmark.score.toFixed(4)}`);
-        console.log(`   Raw Score: ${item.benchmark.rawScore.toFixed(6)}`);
-        console.log(`   Params: ${item.model['#Params (B)']}B`);
-        console.log(`   Architecture: ${item.model.Architecture}`);
-        console.log('');
-      });
-    });
-    
-    console.log('\n========================================\n');
-    
   } catch (error) {
     console.error('Failed to fetch leaderboard data:', error);
   }
