@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Next.js Frontend Template',
+  title: 'Top AI Models Leaderboard',
   description:
-    'A modern Next.js template with Tailwind CSS, Shadcn UI, Clerk, and Zustand',
+    'Discover the best-performing AI models for each benchmark on Hugging Face\'s Open LLM Leaderboard',
 };
 
 export default function RootLayout({
